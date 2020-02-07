@@ -1,6 +1,8 @@
-You can compile and run rclone on Android using [Termux](https://termux.com/).  It doesn't require root.
+The `rclone` pre-compiled binary package is available for [Termux](https://termux.com/). You can install it with `pkg install rclone`.
 
-Do it like this.
+Or you can compile and run manually. It doesn't require root.
+
+Do it like this:
 
 Update packages
 
