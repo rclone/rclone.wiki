@@ -72,7 +72,7 @@ Pop-up for error conditions,
 Logging,
 Free.
 
-## Unified Cloud Storage (no longer maintained)
+## Unified Cloud Storage (Not update since July 2017)
 
 An Android App to manage data on different cloud storage providers. It uses rclone in the background to connect to different cloud drives.
 https://play.google.com/store/apps/details?id=ch.ethz.idsc.unifiedcloudstorage
