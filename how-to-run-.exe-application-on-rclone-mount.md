@@ -36,6 +36,6 @@ now i will run the greatest game of all time ZORK
 
 `z:\zork>zork.exe`
 
-![](C:\data\M\zork\WindowsFrotz\task.PNG)
+https://user-images.githubusercontent.com/42986211/80926944-6642f200-8d68-11ea-8e8b-8d637997c87d.PNG
 
-![](C:\data\M\zork\WindowsFrotz\zork.PNG)
+
