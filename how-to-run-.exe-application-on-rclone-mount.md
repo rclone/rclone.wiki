@@ -27,6 +27,6 @@ now that the mount is active, this is a dir of the folder
 
 `12/24/1996  11:32 PM            92,160 zork1.dat`
 
-               `3 File(s)      1,310,720 bytes`
-
-               `2 Dir(s)  1,125,899,906,842,624 bytes free`
+`3 File(s)      1,310,720 bytes`
+               
+`2 Dir(s)  1,125,899,906,842,624 bytes free`
