@@ -31,3 +31,9 @@ now that the mount is active, this is a dir of the folder
 `3 File(s)      1,310,720 bytes`
                
 `2 Dir(s)  1,125,899,906,842,624 bytes free`
+
+now i will run the greatest game of all time ZORK
+
+`z:\zork>zork.exe`
+
+
