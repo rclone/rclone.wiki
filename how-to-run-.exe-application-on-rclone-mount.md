@@ -1,9 +1,11 @@
 this wiki will show a method to run .exe files stored on the mount.
 
 you enable this feature you must add this flag to the rclone mount
+
 `--file-perms=0777`
 
 run a mount like this
+
 `rclone.exe mount remote:\ z: --file-perms=0777 --vfs-cache-mode=writes`
 
 `z:\zork>dir`
