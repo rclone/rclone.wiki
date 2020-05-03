@@ -12,7 +12,7 @@ now that the mount is active, this is a dir of the folder
 
 `z:\zork>dir`
 
- `Volume in drive Z is wasabieast2 aliasremote`
+ `Volume in drive Z is wasabiremote`
 
  `Volume Serial Number is 384C-E1EB`
 
