@@ -5,13 +5,13 @@ then most any media player like vlc can stream videos.
 this is a high-level wiki, if you want more details, let me know
 
 1. install termux - enables you to run many linux apps on your cellphone.
-`https://play.google.com/store/apps/details?id=com.termux`
+https://play.google.com/store/apps/details?id=com.termux
 2. i suggest that you enable ssh server.
-`https://wiki.termux.com/wiki/Remote_Access`
+https://wiki.termux.com/wiki/Remote_Access
 3. install rclone
 `pkg install rclone`
 4. you will need a config file for rclone.
-you can copy your exising config file from your computer
+you can copy your existing config file from your computer
 or
 you can create a new config 
 5. run your dlna server
