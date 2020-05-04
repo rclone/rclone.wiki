@@ -6,6 +6,8 @@ As explained in the official [documentation](https://rclone.org/docs/#configurat
 
 As of release 1.51, rclone can be configured to execute a command and read the password from its standard output. The command can be specified in command-line argument `--password-command` or environment variable `RCLONE_PASSWORD_COMMAND`. Windows PowerShell includes built-in support for encryption via the `SecureString` type. This .NET type is intended for sensitive string data that should not be kept as plain text in process memory, but this is not the important feature here. Instead we can utilize the fact that a `SecureString` can be easily transformed into a regular `String` type - and then the content is in encrypted form. The best part of this is that the encryption is based on a built-in component in Windows (Data Protection API, see notes below) which automatically manages the encryption key, so you will not have to enter or figure out how to mange a key or password to encrypt or decrypt!
 
+*There are probably several third party solutions that can be used with the `--password-command` to achieve the same thing, e.g. Gpg4win (GNU Privacy Guard, GnuPG, for Windows) can be used with symmetric cipher and an agent utility (gpg-agent) which caches the password between invocations. The advantage of using Windows PowerShell is that everything you need is included in Windows.*
+
 # Example 1
 
 **Step 1: Store encrypted password file**
