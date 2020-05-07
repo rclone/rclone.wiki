@@ -1,7 +1,7 @@
 **the goal of this wiki to show you how easy it is to enable VSS for rclone or any windows app.**
 
-it has come to my attention, that there some are trying to expand on these primitive dos scripts for backups.
-
+it has come to my attention, that there some users who are trying to expand on these primitive dos scripts for backups.
+this would be a mistake!
 in no way, should you use dos batch files as the basis of any backup.
 i cannot be held responsible for such actions.
 
