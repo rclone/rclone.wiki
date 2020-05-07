@@ -95,7 +95,7 @@ rmdir c:\snapshot\
 exit /b %exit_code%
 ```
 
-If everything goes fine until the rclone command, then the exit code from rclone is what will be returned. If the removal of virtual drive (`subst t: /d`) and directory symbolic link (`rmdir c:\snapshot\`) fails it is just ignored. This will lead to the drive/directory being left accessible after the script has completed, and if you run the script again it will abort with error because the path/drive is already in use. You could add a check of the result from these two commands too. For example just write a warning (append `||ECHO WARNING: Unable to clean up`), or also set the exit code if any of these fails (append ` || set exit_code=!errorlevel!&&ECHO WARNING: Unable to clean up`).
+If everything goes fine until the rclone command, then the exit code from rclone is what will be returned. If the removal of virtual drive (`subst t: /d`) and directory symbolic link (`rmdir c:\snapshot\`) fails it is just ignored. This will lead to the drive/directory being left accessible after the script has completed, and if you run the script again it will abort with error because the path/drive is already in use. You could add a check of the result from these two commands too. For example just write an additional warning (append `||ECHO WARNING: Manual cleanup required`), or also set the exit code if any of these fails (append ` || set exit_code=!errorlevel!&&ECHO WARNING: Manual cleanup required`), depending if you see this as something that should be reported as an error or since the rclone command passed you consider it more of a success.
 
 
 ***
