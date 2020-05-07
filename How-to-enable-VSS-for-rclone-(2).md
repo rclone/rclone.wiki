@@ -59,7 +59,8 @@ Now you can just execute the `vs.cmd` (1) script, and it will:
 
 Clarifications:
 - The `vs.cmd` must be run with administrator privileges (because `vshadow.exe` demands it).
-- The path `c:\snapshot\` is a temporary symbolic link only accessible while exec.cmd is running.
+- The shadow copy (snapshot) is read-only, due to the command line argument `-nw` ("no writers") specified to `vshadow.exe`.
+- The path `c:\snapshot\` is a temporary symbolic link only accessible while exec.cmd is running, you will see it in Windows Explorer until the sync is completed (but it is read-only).
 - The contents of `c:\snapshot\` that rclone sees, is a mirror image of `c:\`, meaning there will be a directory `c:\snapshot\Program Files` mirroring `c:\Program Files` etc. If this is confusing, read about improvements below.
 
 Error handling and robustness
@@ -93,6 +94,9 @@ rmdir c:\snapshot\
 :end
 exit /b %exit_code%
 ```
+
+If everything goes fine until the rclone command, then the exit code from rclone is what will be returned. If the removal of virtual drive (`subst t: /d`) and directory symbolic link (`rmdir c:\snapshot\`) fails it is just ignored. This will lead to the drive/directory being left accessible after the script has completed, and if you run the script again it will abort with error because the path/drive is already in use. You could add a check of the result from these two commands too. For example just write a warning (append `||ECHO WARNING: Unable to clean up`), or also set the exit code if any of these fails (append ` || set exit_code=!errorlevel!&&ECHO WARNING: Unable to clean up`).
+
 
 ***
 **Other variants**
