@@ -7,8 +7,6 @@ i cannot be held responsible for such actions.
 
 i posted these snippets as simple dos batch files so as to be easy to understand, never to be used as is.
 if you are going to try to use batch files for backup, something i would never do, at least use powershell.
-
-i have a python script, 350+ lines of code, that uses rclone, 7zip, fastcopy and vshadow for backups.
 please, if anyone is thinking of using these snippets for backups, please reconsider.
 
 ***
