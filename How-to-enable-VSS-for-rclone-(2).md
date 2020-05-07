@@ -77,7 +77,7 @@ Instead of just making `t:` an alias to the entire `c:` drive, you can make it a
 
 Proper error handling is still recommended, early abort when any of the commands fail. In addition to the original example we now have an additional `subst` command that we must consider. It is the same situation with `subst` as with the `mklink` command, as discussed above: If we let the script just continue if the drive already is in use, rclone will sync whatever is on it with potential destructive effect on existing data at the destination. We now perform the same mklink command as before and then subst, but if subst fail we should not just abort but first delete the link created by mklink. This makes the script code a bit more complex.
 
-Another improvements is to return a proper exit code (`ERRORLEVEL`). The `vsshadow.exe` utility will check the exit code from the `-exec` script it executes, and if the script returns nonzero then `vsshadow.exe` will also return a non-zero exit code, whch you then can check from the top level script (if it is a bit more complex than our `vs.cmd`).
+Another improvements is to return a proper exit code (`ERRORLEVEL`). The `vsshadow.exe` utility will check the exit code from the `-exec` script it executes, and if the script returns nonzero then `vsshadow.exe` will also return a non-zero exit code (but not the one returned by the script, see below), whch you then can check from the top level script (if it is a bit more complex than our `vs.cmd`).
 
 The resulting version of `exec.cmd` can be something like this:
 
@@ -118,10 +118,33 @@ rclone sync b:\snapshot\data\ dest:data
 rmdir b:\snapshot\
 ```
 
+***
+**Exit codes**
+
+Exit codes from vshadow.exe:
+* 0 - Success
+* 1 - Object not found
+* 2 - Runtime Error 
+* 3 - Memory allocation error
+
+(https://github.com/microsoft/Windows-classic-samples/blob/master/Samples/VShadowVolumeShadowCopy/cpp/shadow.cpp#L28-L34)
+
+Exit codes from rclone.exe:
+* 0 - success
+* 1 - Syntax or usage error
+* 2 - Error not otherwise categorised
+* 3 - Directory not found
+* 4 - File not found
+* 5 - Temporary error (one that more retries might fix) (Retry errors)
+* 6 - Less serious errors (like 461 errors from dropbox) (NoRetry errors)
+* 7 - Fatal error (one that more retries won’t fix, like account suspended) (Fatal errors)
+* 8 - Transfer exceeded - limit set by --max-transfer reached
+
+(https://rclone.org/docs/#list-of-exit-codes)
+
 
 ***
 **Details**
-
 
 Now for the boring details.
 
