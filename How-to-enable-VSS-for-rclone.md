@@ -1,4 +1,4 @@
-**The goal of this wiki to show you how easy it is to enable VSS for rclone or any windows app.**
+**the goal of this wiki to show you how easy it is to enable VSS for rclone or any windows app.**
 
 **in no way, should you use dos batch files as the basis of any backup.**
 
