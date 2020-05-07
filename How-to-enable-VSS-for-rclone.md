@@ -2,7 +2,6 @@
 
 **in no way, should you use dos batch files as the basis of any backup.**
 
-i posted these snippets to inspire you to create a reliable solution.
 i posted these snippets as simple dos batch files so as to be easy to understand, never to be used as is.
 if you are going to try to use batch files for backup, something i would never do, at least use powershell.
 
