@@ -6,7 +6,7 @@ in no way, should you use dos batch files as the basis of any backup.
 i cannot be held responsible for such actions.
 
 i posted these snippets as simple dos batch files so as to be easy to understand, never to be used as is.
-if you are going to try to use batch files for backup, something i would never do, at least use powershell.
+if you are going to try to use dos/windows batch files for backup, something i would never do, at least use powershell.
 
 **please**, if anyone is thinking of using these snippets for backups, **please** reconsider.
 
