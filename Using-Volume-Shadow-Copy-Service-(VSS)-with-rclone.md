@@ -1,5 +1,3 @@
-# Volume Shadow Copy Service (VSS) and Rclone
-
 This is a write-up of my experience with use of a utility called vshadow to integrate rclone with Microsoft Volume Shadow Copy Service (VSS).
 
 For a quick and easy how-to tutorial see the excellent wiki page by asdffdsa6131: [How to enable VSS for rclone](How-to-enable-VSS-for-rclone). Finding that was how I got the idea of using VSS with rclone, and following the steps made it easy to get it up and running. **But please be aware**: The described solution in that wiki is only meant as sort of a proof of consept, and not to be used directly as is. It is, for example, deliberately ignoring error handling, which in worst case would lead rclone to delete your files from the destination! I'm discussing some of the issues here, and describe some improvements and alternatives. Jump to [here](#the-resulting-version-of-execcmd-can-be-something-like-this) for a solution which should be quite safe to use as-is.
