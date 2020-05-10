@@ -291,6 +291,12 @@ rclone sync \\localhost\snapshot\data\ dest:data
 net share snapshot /delete
 ```
 
+A rather different approach could be to create the snapshot as a persistent one, using the `-p` option, as
+described in [Basic use of vshadow](#basic-use-of-vshadow). Then our `-exec` script could actually execute vshadow again
+to let it perform the mounting, using the `-el` or `-er` option. You would have to explicitely delete
+the snapshot again by executing vshadow again, using the `-ds` option. Perhaps it would be possible to
+run the command to remove snapshot from the `-exec` script? I haven't tried this.
+
 ### Exit codes
 
 Exit codes from vshadow.exe:
