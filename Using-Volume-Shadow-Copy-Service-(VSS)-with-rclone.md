@@ -1,17 +1,17 @@
 This is a write-up of my experience with use of a utility called vshadow to integrate rclone with Microsoft Volume Shadow Copy Service (VSS).
 
-**But please be aware**: The described solution in that wiki is only meant as sort of a proof of consept, and not to be used directly as is. It is, for example, deliberately ignoring error handling, which in worst case would lead rclone to delete your files from the destination! I'm discussing some of the issues here, and describe some improvements and alternatives. Jump to [here](#the-resulting-version-of-execcmd-can-be-something-like-this) for a solution which should be quite safe to use as-is.
-
-**Disclaimer: This is, of course, not intended to be used as a backup solution, not any more than rclone itself is! Using vshadow and VSS as described here is only to make the uploading of large file sets to cloud storage more robust.**
-
-
 ## Motivation
 
-Although this is not a backup solution, many of the same challanges apply when syncing/transferring large file sets. As described on [Microsoft TechNet Library](https://docs.microsoft.com/en-gb/windows-server/storage/file-server/volume-shadow-copy-service):
-> Backing up and restoring critical business data can be very complex due to the following issues:
->  - The data usually needs to be backed up while the applications that produce the data are still running.
+The intention of using vshadow and VSS with rclone is to make the uploading of large file sets to cloud storage more robust. **It is, of course, not intended to be used as a backup solution, not any more than rclone itself is!**
+Some of the same challanges apply for syncing/transferring large file sets, as with backup, so with some "edits"
+we can use the description from [Microsoft TechNet Library](https://docs.microsoft.com/en-gb/windows-server/storage/file-server/volume-shadow-copy-service):
+> ~~Backing up and restoring~~ *Syncing* critical business data can be very complex due to the following issues:
+>  - The data usually needs to be ~~backed up~~ *synced* while the applications that produce the data are still running.
 >    This means that some of the data files might be open or they might be in an inconsistent state.
->  - If the data set is large, it can be difficult to back up all of it at one time.
+>  - If the data set is large, it can be difficult to ~~back up~~ *sync* all of it at one time.
+
+The [basic solution](#using-vshadow-with-rclone) is quite simple, but disregarding error handling, which in worst case would lead rclone to delete your files from the destination. I'm discussing some of the issues here, and describe improvements. The [complete solution](#the-resulting-version-of-execcmd-can-be-something-like-this) should be quite
+safe to use as-is.
 
 ## Background
 
@@ -83,12 +83,59 @@ does not work etc so you will probably not get to do what you want. Luckily the 
 `MKLINK` utility are able to create a directory symbolic link with the snapshot device as target,
 and then you can "mount" it to a regular directory path on your C: drive.
 
-One trick to test this out interactively is to specify a "blocking" command in the `-exec`
-argument. For example, if you specify `-exec=C:\Windows\System32\notepad.exe` then after
-vshadow has created the snapshot it start the regular Notepad application and then wait
-for it to exit before cleaning up the snapshot! So now you can just leave the notepad
-window open, start another Command Prompt and access the snapshot! When you are done you
-just close the Notepad Window.
+One tip to test out your command step by step is to add `pause` statements in the batch
+script specified to the `-exec` option. Then you vshadow will suspend during execution
+until you press a key, and you can e.g. use another Command Prompt instance to interact with
+temporary snapshot.
+
+Another trick to test this out interactively is to specify a "blocking" command in the `-exec`
+argument. For example, if you specify `notepad.exe` then after vshadow has created the
+snapshot it start the regular Notepad application and then wait for it to exit before
+cleaning up the snapshot! So now you can just leave the notepad window open, start another
+Command Prompt and access the snapshot. When you are done you just close the Notepad Window,
+and the snapshot is gone.
+
+```
+vshadow.exe -nw -script=setvars.cmd -exec=C:\Windows\System32\notepad.exe c:
+```
+
+Instead of notepad, you can also start a new instance of the "Command Interpreter".
+Then vshadow will start a new command prompt inside the one you started vshadow
+from, so it appears as if vshadow has just suspended and you can interact with
+the command prompt. Now to resume vshadow, to let it clean up (remove the snapshot)
+you type `exit` to get out of the "inner" command prompt.
+
+```
+vshadow.exe -nw -script=setvars.cmd -exec=C:\Windows\System32\cmd.exe c:
+```
+
+Another alternative is to make the snapshot "persistent", by adding the `-p` option. Then
+it will not be removed automatically when vshadow command has completed, it will
+even persists across restarts, so you can play around with it as long as you want.
+
+Create it:
+
+```
+vshadow.exe -p -nw -script=setvars.cmd c:
+```
+
+Load the generated script containing environment variables:
+
+```
+setvars.cmd
+```
+
+Mount it:
+
+```
+vshadow -el=%SHADOW_ID_1%,T:
+```
+
+Remove it:
+
+```
+vshadow -ds=%SHADOW_ID_1%
+```
 
 ### Using vshadow with rclone
 
@@ -232,21 +279,14 @@ a success.
 
 ### Alternative variants
 
-An alternative to using the SUBST command to create an alias, is to create a network share that you access via localhost. This can be done by replacing the `rclone sync c:\snapshot\data\ dest:data` line with something like this (could be extended with similar error handling as above):
+An alternative to using the SUBST command to create an alias, is to create a network share that you access
+via localhost. This can be done by replacing the `rclone sync c:\snapshot\data\ dest:data` line with something
+like this (could be extended with similar error handling as above):
 
 ```
 net share snapshot=c:\snapshot
 rclone sync \\localhost\snapshot\data\ dest:data
 net share snapshot /delete
-```
-
-Another alternative is to crate a dedicated volume/partition/drive. This is kind of an "intrusive" approach, but it is probably the most reliable and least code needed. With a dedicated drive just for mounting, there is for example little risk the mount path is in use by somethin else. You can create a dedicated partition on your hard drive to use only for mounting. It can be of a small symbolic size of just 1MB. If there is no room for a new partition on your disk (e.g. c: drive), then shrink it by just the 1MB. Create a new partition, and assign it a permanent drive letter, `b:` for example. Now change the content of `exec.cmd` to:
-
-```
-call "%~dp0setvars.cmd" || exit /b 1
-mklink /d b:\snapshot\ %shadow_device_1%\ || exit /b 1
-rclone sync b:\snapshot\data\ dest:data
-rmdir b:\snapshot\
 ```
 
 ### Exit codes
