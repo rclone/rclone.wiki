@@ -10,7 +10,7 @@ we can use the description from [Microsoft TechNet Library](https://docs.microso
 >    This means that some of the data files might be open or they might be in an inconsistent state.
 >  - If the data set is large, it can be difficult to ~~back up~~ *sync* all of it at one time.
 
-The [basic solution](#using-vshadow-with-rclone) is quite simple, but disregarding error handling, which in worst case would lead rclone to delete your files from the destination. I'm discussing some of the issues here, and describe improvements. The [complete solution](#the-resulting-version-of-execcmd-can-be-something-like-this) should be quite
+The [basic solution](#basic-use-of-vshadow-with-rclone) is quite simple, but disregarding error handling, which in worst case would lead rclone to delete your files from the destination. I'm discussing some of the issues here, and describe improvements. The [complete solution](#the-resulting-version-of-execcmd-can-be-something-like-this) should be quite
 safe to use as-is.
 
 ## Background
@@ -137,7 +137,7 @@ Remove it:
 vshadow -ds=%SHADOW_ID_1%
 ```
 
-### Using vshadow with rclone
+### Basic use of vshadow with rclone
 
 Let's say that we want to sync a directory `c:\data` to the cloud. Using rclone you would normally
 execute `rclone sync c:\data remote:data`. To make this command read source files from a VSS snapshot,
