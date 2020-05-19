@@ -36,6 +36,7 @@ To enable mounting a volume using rclone via an entry in fstab the following hel
     # exec rclone
     trans="$trans $remote $mountpoint"
     # NOTE: do not try "mount --daemon" here, it does not play well with systemd automount, use '&'!
+    # NOTE: mount is suid and ignores pre-set PATHs -> specify explicitely
     PATH=$PATH rclone mount $trans </dev/null >/dev/null 2>/dev/null &
 
     # WARNING: this will loop forever if remote is actually empty!
@@ -43,15 +44,13 @@ To enable mounting a volume using rclone via an entry in fstab the following hel
         sleep 1
     done
 
+## fstab
 
-Then in `/etc/fstab` you can add something like:
+In `/etc/fstab` you can add something like:
 
-    rclonefs#remote:/path/to/remote/folder	/mnt/rclone	fuse	config=/home/user/.rclone.conf,allow-other,default-permissions,read-only,max-read-ahead=16M	0	0
+    remote:/path/to/remote/folder	/mnt/rclone	fuse.rclonefs	config=/home/user/.rclone.conf,allow-other,default-permissions,read-only,max-read-ahead=16M	0	0
 
 Obviously, replace `/home/user/.rclone.conf` with the path to your config and replace `remote:/path/to/remote/folder` with the name of your remote the path you want to mount.
-
-#### Important:
-- rclonefs wrapper has to be in the PATH=/usr/local/bin:/usr/bin. mount is suid and doesn't ignores pre-set PATHs. Similarly, rclone invocation fails to find fusermount if not invoked with PATH=$PATH explicitly set.
 
 ## autofs
 
@@ -59,7 +58,7 @@ You can use the above mount wrapper with autofs, but note you **must** supply th
 
 An example config entry for autofs might look like this:
 
-    remote	-fstype=fuse,config=/home/$USER/.config/rclone/rclone.conf,allow-other,allow-non-empty	:rclonefs#remote:
+    remote	-fstype=fuse.rclonefs,config=/home/$USER/.config/rclone/rclone.conf,allow-other,allow-non-empty	:remote:
 
 ## systemd
 
@@ -72,9 +71,9 @@ Alternatively if you're a `systemd` convert and want more control over when rclo
     After=network-online.target
 
     [Mount]
-    What=rclonefs#remote:/path/to/remote/folder
+    What=remote:/path/to/remote/folder
     Where=/mnt/rclone
-    Type=fuse
+    Type=fuse.rclonefs
     Options=auto,config=/home/user/.rclone.conf,allow-other,default-permissions,read-only,max-read-ahead=16M
     TimeoutSec=30
 
