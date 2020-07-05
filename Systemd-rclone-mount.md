@@ -37,7 +37,7 @@ Environment=RCLONE_MOUNT_VFS_READ_CHUNK_SIZE_LIMIT="off"
 Environment=RCLONE_MOUNT_VOLNAME="UNKNOWN_DEFULT"
 
 #Overwrite default environment settings with settings from the file if present
-EnvironmentFile=-%h/.config/%i.env
+EnvironmentFile=-%h/.config/rclone/%i.env
 
 #Check that rclone is installed
 ExecStartPre=/usr/bin/test -x /usr/bin/rclone
