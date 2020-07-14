@@ -1,7 +1,7 @@
 the goal is to use your cellphone as a multimedia dlna server.
 whereever you go, instant party...
 then most any media player like vlc can stream videos.
-
+ 
 this is a high-level wiki, if you want more details, let me know
 
 1. install termux - enables you to run many linux apps on your cellphone.
