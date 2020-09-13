@@ -1,5 +1,5 @@
 # Service File
-```
+```ini
 [Unit]
 Description=RClone mount of users remote %i using filesystem permissions
 Documentation=http://rclone.org/docs/
@@ -95,7 +95,7 @@ ExecStart=/usr/bin/rclone mount \
 #Unmount rclone fs
 ExecStop=/bin/fusermount -u "${MOUNT_DIR}"
 
-#Restsart info
+#Restart info
 Restart=on-success
 RestartSec=10
 
