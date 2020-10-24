@@ -231,8 +231,3 @@ If you wish for your mounts to be auto-mounted when the system starts, and auto-
 # Continuing improvement
 I have included "TODO" comments where I see a need for improvement. If anyone has any ideas on how to improve this, that would be great!
 
-hello, 
-i apologize for posting here, but i could not find your username at rclone forum.
-i have written a bunch of wikis for rclone and i am planning to write a wiki for systemd for rclone mounts.
-since you have already written the wiki, i thought i could make a few suggestions.
-please contact me at rclone forum as user @asdffdsa.
