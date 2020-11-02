@@ -26,6 +26,7 @@ This page documents projects which use rclone for some purpose. If you have a pr
 - [Motuz](#motuz)
 - [rclone-rc-web-gui](#rclone-rc-web-gui)
 - [PyClone](#pyclone)
+- [syncrclone](#syncrclone)
 
 ## HashBackup
 
