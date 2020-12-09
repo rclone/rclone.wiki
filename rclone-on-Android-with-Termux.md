@@ -2,9 +2,7 @@ The `rclone` pre-compiled binary package is available for [Termux](https://termu
 
 `pkg install rclone`
 
-or you can compile and run manually. It doesn't require root.
-
-Do it like this:
+or you can compile and run manually. It doesn't require root. You can do it this way:
 
 Update packages
 
