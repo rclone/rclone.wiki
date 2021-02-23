@@ -11,7 +11,7 @@ echo "Password:"
 read -s RCLONE_CONFIG_PASS
 export RCLONE_CONFIG_PASS
 
-if [ -n $RCLONE_PASS_TIMEOUT ]; then
+if [ -n "$RCLONE_PASS_TIMEOUT" ]; then
   pid=$$
   trap 'unset RCLONE_CONFIG_PASS' SIGALRM
   ( ( sleep $RCLONE_PASS_TIMEOUT ; kill -ALRM $pid ) & )
