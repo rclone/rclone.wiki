@@ -1,0 +1,1 @@
+Moved to https://github.com/rclone/rclone/wiki/rclone-mount-helper-script
