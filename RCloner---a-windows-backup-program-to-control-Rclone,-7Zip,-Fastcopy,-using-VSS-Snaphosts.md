@@ -18,5 +18,25 @@ Over half the code
 * Scans the log files for VSS, 7Zip, FastCopy, RClone for expected text and for missing text using RegEx expersions.
 
 
+To make this happen, RCloner imposes a folder/file strcutre for all copy operations, which will be discussed later on.
+
+the most basic example of backing up a local source
+
+```
+[kdbx]
+SourceDir=c:\data\keepass\database
+DestDirRclone=remote:
+DoRcloneSyncFiles=true
+RcloneArchiveDir=true
+RcloneLog=--log-level=DEBUG
+
+To run the backup, `RCloner.exe --backup-name=kdbx`
+RCloner would create and run the following command
+`C:\data\rclone\scripts\rclone.exe sync "c:\data\keepass\database" "remote:kdbx/rclone/backup" --backup-dir=remote:kdbx/rclone/archive/20210606.140719   --log-level=DEBUG --log-file=C:\data\rclone\logs\kdbx_1\20210606.140719\rclone.log`
+
+and the remote would look like
+
+
+
 
 
