@@ -33,8 +33,10 @@ RcloneLog=--log-level=DEBUG
 To run the backup, `RCloner.exe --backup-name=kdbx`
 RCloner would create and run the following command
 `C:\data\rclone\scripts\rclone.exe sync "c:\data\keepass\database" "remote:kdbx/rclone/backup" --backup-dir=remote:kdbx/rclone/archive/20210606.140719   --log-level=DEBUG --log-file=C:\data\rclone\logs\kdbx_1\20210606.140719\rclone.log`
+```
 
 and the remote would look like
+https://user-images.githubusercontent.com/42986211/120935733-27513f80-c6d2-11eb-8514-c2560ecb4e1d.png
 
 
 
