@@ -20,7 +20,7 @@ Over half the code
 
 To make this happen, RCloner imposes a folder/file strcutre for all copy operations, which will be discussed later on.
 
-the most basic example of backing up a local source
+the basic example of backing up a local source
 
 ```
 [kdbx_1]
@@ -31,7 +31,7 @@ RcloneArchiveDir=true
 RcloneLog=--log-level=DEBUG
 ```
 
-To run the backup, `RCloner.exe --backup-name=kdbx`
+To run the backup, `RCloner.exe --backup-name=kdbx_1`
 RCloner would create and run the following command
 `C:\data\rclone\scripts\rclone.exe sync "c:\data\keepass\database" "remote:kdbx/rclone/backup" --backup-dir=remote:kdbx/rclone/archive/20210606.140719   --log-level=DEBUG --log-file=C:\data\rclone\logs\kdbx_1\20210606.140719\rclone.log`
 
@@ -42,10 +42,9 @@ and the remote would look like
 
 ------------------
 
-Here is another example.
+Here is another example
 
 There is a [default] section added
-The VSS snapshot is created and used as the source for the commands
 
 ```
 [DEFAULT]
@@ -68,6 +67,7 @@ DoProcessLogs=true
 DoSendEmailLogs=true
 RcloneArchiveDir=true
 RcloneConfigFile=wasabi.conf
+
 ```
 
 and these are the command that are run.
