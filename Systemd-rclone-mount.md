@@ -101,7 +101,7 @@ ExecStartPost=/bin/sh -c "${POST_MOUNT_SCRIPT}"
 ExecStop=/bin/fusermount -u "${MOUNT_DIR}"
 
 #Restart info
-Restart=on-success
+Restart=always
 RestartSec=10
 
 [Install]
