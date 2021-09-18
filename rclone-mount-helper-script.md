@@ -81,4 +81,4 @@ Alternatively if you're a `systemd` convert and want more control over when rclo
     [Install]
     WantedBy=multi-user.target
  
-Another way for mounting through systemd is preposed [here](https://github.com/rclone/rclone/wiki/Systemd-rclone-mount).
+Another way for mounting through systemd is proposed [here](https://github.com/rclone/rclone/wiki/Systemd-rclone-mount).
