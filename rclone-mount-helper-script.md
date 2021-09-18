@@ -1,6 +1,6 @@
 # rclonefs helper script 
 
-To enable mounting a rclone volume using system mount tool, the following helper script must be named `rclonefs` and placed in `$PATH`:
+To enable mounting a rclone volume using system mount tools, the following helper script must be named `rclonefs` and placed in `$PATH` (e.g. in `/usr/local/bin`):
 
 ```bash
 #!/bin/bash
