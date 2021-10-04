@@ -1,5 +1,7 @@
 # rclone as mount helper (from v1.57 on)
 
+As of `v1.57` rclone does not need mount wrappers anymore (see [mount documentation](https://github.com/rclone/rclone/blob/master/docs/content/commands/rclone_mount.md#rclone-as-unix-mount-helper)).
+
 Please symlink rclone binary (usually `/usr/bin/rclone`) to `/sbin/mount.rclone` (and optionally `/usr/bin/rclonefs`).
 After that you can run rclone mount in a classic way:
 ```
