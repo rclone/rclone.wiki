@@ -6,7 +6,7 @@ you enable this feature you must add this flag to the rclone mount
 
 run a mount like this
 
-`rclone.exe mount remote:\ z: --file-perms=0777 --vfs-cache-mode=full`
+`rclone.exe mount remote: z: --file-perms=0777 --vfs-cache-mode=full`
 
 now that the mount is active, this is a dir of the folder
 
