@@ -41,6 +41,12 @@ sftp1:subdir /mnt/data rclone rw,noauto,nofail,_netdev,x-systemd.automount,args2
 
 For details refer to https://github.com/rclone/rclone/pull/5594
 
+### Known issues
+
+Option `--rc` does not work together with `--daemon` or in `mount.rclone` mode. We are aware of this limitation and work on fixing it. It is tracked by tickets:
+- https://github.com/rclone/rclone/issue/2618
+- https://github.com/rclone/rclone/issue/5664
+
 # rclonefs helper script (old releases before v1.57)
 
 To enable mounting a rclone volume using system mount tools, the following helper script must be named `rclonefs` and placed in `$PATH` (e.g. in `/usr/local/bin`):
