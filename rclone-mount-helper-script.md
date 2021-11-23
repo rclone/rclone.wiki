@@ -44,8 +44,8 @@ For details refer to https://github.com/rclone/rclone/pull/5594
 ### Known issues
 
 Option `--rc` does not work together with `--daemon` or in `mount.rclone` mode. We are aware of this limitation and work on fixing it. It is tracked by tickets:
-- https://github.com/rclone/rclone/issue/2618
-- https://github.com/rclone/rclone/issue/5664
+- https://github.com/rclone/rclone/issues/2618
+- https://github.com/rclone/rclone/issues/5664
 
 # rclonefs helper script (old releases before v1.57)
 
