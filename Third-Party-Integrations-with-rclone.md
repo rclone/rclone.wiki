@@ -239,7 +239,7 @@ rclone.stop()
 * Fully non-interactive actions
 * Backups before anything destructive
 * *Extensive* test suite including a huge number of edge cases and odd situations
-* Lots of conflict resolution optiosn
+* Lots of conflict resolution options
 * Can work with remotes that do not support modtime (though it is more robust with it)
 * Can use past sync state to accelerate checksum computation on any remote
 
