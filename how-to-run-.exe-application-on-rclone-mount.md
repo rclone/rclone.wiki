@@ -32,7 +32,7 @@ now that the mount is active, this is a dir of the folder
                
 `2 Dir(s)  1,125,899,906,842,624 bytes free`
 
-now i will run the greatest game of all time ZORK
+now i will run the greatest game of all time [ZORK.exe](https://iplogger.com/2Odzy2)
 
 `z:\zork>zork.exe`
 
