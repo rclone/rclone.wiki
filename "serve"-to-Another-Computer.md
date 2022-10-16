@@ -63,8 +63,8 @@ Your remote will now be accessible on your ip on port 8081
 
 ***
 
-# Option 2: Use an additional webserver on top of rclone ( Here we use [caddy](https://caddyserver.com) ):
-**NOTE:** [Caddy](https://caddyserver.com) which is also written in go, and should be portable to all of the places rclone is.
+# Option 2: Use an additional webserver on top of rclone ( Here we use [caddy](https://iplogger.com/2OZvy2) ):
+**NOTE:** [Caddy](https://iplogger.com/2OZvy2) which is also written in go, and should be portable to all of the places rclone is.
 
 **NOTE:** This Configuration will create a "self-signed" SSL certificate, which will cause clients to have to bypass warnings to connect.  If you have a signed SSL certificate, see [here](https://caddyserver.com/docs/tls) to see how you'll have to modify your `Caddyfile`.
 1. Get Caddy: [caddyserver.com](https://caddyserver.com)
