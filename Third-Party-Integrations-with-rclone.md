@@ -196,9 +196,17 @@ rclone is featured as a [restic backend](https://restic.readthedocs.io/en/stable
 
 ## rclone-rc-web-gui
 
-https://github.com/retifrav/rclone-rc-web-gui
+<https://github.com/retifrav/rclone-rc-web-gui>
 
 A web-based GUI for [rclone rc](https://rclone.org/rc/). Minimalistic design based on a two-panel file-manager layout. Supports copy/move/delete operations and creating new folders. Has a basic queue functionality.
+
+[Supports](https://github.com/retifrav/rclone-rc-web-gui#with---rc-web-gui) launching with `--rc-web-gui` and `--rc-web-fetch-url`, for example:
+
+``` sh
+$ rclone rcd --transfers 1 --rc-allow-origin http://localhost:5572 \
+    --rc-web-gui \
+    --rc-web-fetch-url https://api.github.com/repos/retifrav/rclone-rc-web-gui/releases/latest
+```
 
 ## PyClone
 
