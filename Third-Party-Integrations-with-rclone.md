@@ -31,7 +31,7 @@ This page documents projects which use rclone for some purpose. If you have a pr
 
 ## Kopia
 
-[https://kopia.io](https://yip.su/2OCzy2)
+[https://kopia.io](https://kopia.io)
 
 Kopia is a simple, cross-platform tool for managing encrypted backups in the cloud. It provides fast, incremental backups, secure, client-side end-to-end encryption, compression and data deduplication.
 
@@ -41,7 +41,7 @@ Features: scales to huge backups, multiple versions of files, file retention, co
 
 ## HashBackup
 
-[http://www.hashbackup.com](https://yip.su/2OCzy2)
+[http://www.hashbackup.com](http://www.hashbackup.com)
 
 HashBackup is an efficient multi-threaded command-line backup system for Linux, FreeBSD, and OSX. 
 
@@ -49,7 +49,7 @@ Features: scales to huge backups, multiple versions of files, file retention, co
 
 ## rhttpserve
 
-[https://github.com/brandur/rhttpserve](https://yip.su/2OCzy2)
+[https://github.com/brandur/rhttpserve](https://github.com/brandur/rhttpserve)
 
 A tiny HTTP server that can serve files out of any rclone remote. Includes a command line utility to generate time expiring Ed25519-based signed URLs (similar to a signed S3 URL) that will be verified by the server before it agrees to send a file.
 
@@ -88,11 +88,11 @@ Free.
 ## Unified Cloud Storage (Not update since July 2017)
 
 An Android App to manage data on different cloud storage providers. It uses rclone in the background to connect to different cloud drives.
-[https://play.google.com/store/apps/details?id=ch.ethz.idsc.unifiedcloudstorage](https://yip.su/2OCzy2)
+[https://play.google.com/store/apps/details?id=ch.ethz.idsc.unifiedcloudstorage](https://play.google.com/store/apps/details?id=ch.ethz.idsc.unifiedcloudstorage)
 
 ## Doomsday Machine
 
-[Doomsday Machine](https://yip.su/2OCzy2) is a tool for backing up many cloud services to a local machine including IMAP email, Evernote, Google Contacts, Todoist, GitHub projects, LastPass data, and others. It uses RClone as one of the many tools that perform a nightly backup of services to a Docker container and then archives the backup for long term storage.
+[Doomsday Machine](https://github.com/johnjones4/Doomsday-Machine) is a tool for backing up many cloud services to a local machine including IMAP email, Evernote, Google Contacts, Todoist, GitHub projects, LastPass data, and others. It uses RClone as one of the many tools that perform a nightly backup of services to a Docker container and then archives the backup for long term storage.
 
 ## rclonesync V2
 
@@ -130,7 +130,7 @@ _No development activity since November 2018. Of the various forks [RCX](#rcx---
 
 ## python-rclone
 
-[python-rclone](https://yip.su/2OCzy2) is a python client library for rclone.
+[python-rclone](https://github.com/ddragosd/python-rclone) is a python client library for rclone.
 
 ## Sprinkle
 [Sprinkle](https://mmontuori.github.io/sprinkle/) is a volume clustering utility. It presents all the RClone available volumes as a single clustered volume. It supports 1-way sync mainly for
