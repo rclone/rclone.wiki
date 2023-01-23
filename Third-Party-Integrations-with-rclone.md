@@ -57,12 +57,12 @@ This one is sort of "meware" in that it's largely created to be personally usefu
 
 ## RcloneBrowser
 
-A simple cross-platform GUI for rclone: [https://mmozeiko.github.io/RcloneBrowser/](https://yip.su/2OCzy2)
+A simple cross-platform GUI for rclone: [https://mmozeiko.github.io/RcloneBrowser/](https://mmozeiko.github.io/RcloneBrowser/)
 Works on Windows, macOS and GNU/Linux.
 
 NOTE: while Martin Mozeiko seems that has not abandoned the code, he showed also he is not actually maintaining it.
 
-DR,TL: go directly to [https://github.com/kapitainsky/RcloneBrowser/releases](https://yip.su/2OCzy2)
+DR,TL: go directly to [https://github.com/kapitainsky/RcloneBrowser/releases](https://github.com/kapitainsky/RcloneBrowser/releases)
 
 If you enjoy reading:
 There have been some clones/forks, and have kept more or less alive the browser.
