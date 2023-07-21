@@ -36,7 +36,7 @@ You now have a list of files you need to transfer from src to dst and another li
 Then break the need-to-transfer file up into chunks of (say) 10,000 lines with something like `split -l 10000 need-to-transfer` and run this on each chunk to transfer 10,000 files at a time. The `--files-from` and the `--no-traverse` means that this won't list the source or the destination:
 
 ```
-rclone copy src:bucket dst:bucket --files-from need-to-transfera --no-traverse
+rclone copy src:bucket dst:bucket --files-from need-to-transfer --no-traverse
 rclone delete src:bucket dst:bucket --files-from need-to-delete --no-traverse
 ```
 
