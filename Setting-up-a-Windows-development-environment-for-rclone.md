@@ -36,8 +36,8 @@ git config --global user.email you@example.com
 Compile rclone with mount support
 
 ```
-go get github.com/ncw/rclone
-cd .\go\src\github.com\ncw\rclone\
+go get github.com/rclone/rclone
+cd .\go\src\github.com\rclone\rclone\
 go install -tags cmount -v
 rclone -V
 ```
