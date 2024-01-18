@@ -55,7 +55,7 @@ Set GOPATH
 Compile (this took a couple of minutes on my phone)
 
 ```
--bash-4.4$ go get -u -v github.com/ncw/rclone
+-bash-4.4$ go install github.com/rclone/rclone@latest
 github.com/ncw/rclone (download)
 runtime/internal/sys
 runtime/internal/atomic
