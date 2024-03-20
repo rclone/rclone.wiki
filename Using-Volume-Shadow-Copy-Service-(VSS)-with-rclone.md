@@ -40,7 +40,7 @@ nor a very elegant solution, but it will most likely get you to a solution that 
 At [github.com/albertony/shadowrun#using-vshadow](https://github.com/albertony/vss/tree/master/shadowrun#using-vshadow) I have
 discussed in detail how to use vshadow, with rclone as a case. Will just refer to the end result here: Let's say that we want
 to sync a directory C:\Data\ to the cloud. Using rclone you would normally execute `rclone sync C:\Data\ remote:Data`. To make
-this command read source files from a VSS snapshot, you can create a batch script with the following content:
+this command read source files from a VSS snapshot, start by creating a batch script with the following content:
 
 ```
 setlocal enabledelayedexpansion
@@ -55,6 +55,16 @@ rmdir C:\Snapshot\
 :end
 del "%~dp0setvars.cmd"
 exit /b %exit_code%
+```
+
+Then, if you save this script as a file `exec.cmd`, execute it via the VShadow tool with the following command from the same directory:
+```
+vshadow.exe -nw -script=setvars.cmd -exec=exec.cmd C:
+```
+
+Or, if you want a single-click solution; create a second batch script in the same directory, which executes this command - but with full paths of both file references to avoid issues with changing working directory:
+```
+vshadow.exe -nw -script="%~dp0setvars.cmd" -exec="%~dp0exec.cmd" C:
 ```
 
 #### Using ShadowRun
