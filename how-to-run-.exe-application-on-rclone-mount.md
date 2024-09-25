@@ -22,7 +22,7 @@ now that the mount is active, this is a dir of the folder
 
 `05/03/2020  05:02 PM    <DIR>          ..`
 
-`07/13/2009  08:13 AM            26,624 ScaleGfx.dll`
+`07/13/2009  08:13 AM            26,624 ScaleGfx.dll` 
 
 `07/28/2019  04:44 PM         1,191,936 zork.exe`
 
