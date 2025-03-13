@@ -6,7 +6,7 @@ These will involve some backwards incompatibility.
 
 We could possibly mitigate this with a --v2 flag for people to try these in advance.
 
-Note that rclone 1.0 should selfupgrade to 2.0 unless requested specifically by the user.
+Note that rclone 1.0 should not selfupgrade to 2.0 unless requested specifically by the user.
 
 ## Units for SizeSuffix
 
