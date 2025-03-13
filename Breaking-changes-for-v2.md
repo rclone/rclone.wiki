@@ -28,10 +28,10 @@ This causes no end of problems with people attempting to lock down their buckets
 
 Rclone should never create buckets unless specifically asked to with `rclone mkdir remote:bucket`
 
-# Syncing
+## Syncing
 
 The syncing has grown a bit untidily over the years. Here are some things to fix
 
-- Make empty directories synced by default so `--create-empty-src-dirs` should be the defaultn
+- Make empty directories synced by default so `--create-empty-src-dirs` should be the default
 - In `rclone move` `--delete-empty-src-dirs` should be the default
 - Others?
