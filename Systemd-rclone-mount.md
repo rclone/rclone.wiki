@@ -217,7 +217,7 @@ You will need to be the same user that mounted the rclone mount in order to unmo
 
 ## Checking the status of a mount
 `systemctl --user status rclone@...`
-`journalctl --user rclone@...`
+`journalctl --user -u rclone@...`
 
 ## Enabling auto-mounting
 `systemctl --user enable rclone@...`
