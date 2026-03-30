@@ -42,7 +42,7 @@ Then break the need-to-transfer file up into chunks of (say) 10,000 lines with s
 
 ```
 rclone copy src:bucket dst:bucket --files-from need-to-transfer --no-traverse
-rclone delete src:bucket dst:bucket --files-from need-to-delete --no-traverse
+rclone delete dst:bucket --files-from need-to-delete --no-traverse
 ```
 
 If you need to sync changes, you can include hash and/or size in the listing. For example, with hashes:
