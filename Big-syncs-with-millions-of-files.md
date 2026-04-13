@@ -1,5 +1,9 @@
 # The problem
 
+**NB** this problem was fixed in v1.70.0 - 2025-06-17 and can be controlled using the [--list-cutoff flag](https://rclone.org/docs/#list-cutoff). The algorithm used is pretty much as described here, but built into rclone. I shall leave this page for historical interest -- ncw
+
+----
+
 Rclone syncs on a directory by directory basis. If you have 10,000,000 directories with 1,000 files in and rclone will sync fine using hardly any memory, but if you have a directory with 100,000,000 files in you will need a lot of RAM to process it.
 
 These situations are most common with the s3 backend.
