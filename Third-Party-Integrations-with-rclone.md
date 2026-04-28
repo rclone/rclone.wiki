@@ -28,7 +28,7 @@ This page documents projects which use rclone for some purpose. If you have a pr
 - [PyClone](#pyclone)
 - [syncrclone](#syncrclone)
 - [rclone-nfs-server](#rclone-nfs-server)
-- [Borgmatic Director UI](#borgmatic-director-ui)
+- [Rclone Director UI](#rclone-director-ui)
 
 ## Kopia
 
@@ -258,8 +258,8 @@ rclone.stop()
 
 It's packed as docker image so you can run it as container in mostly every environment. Directly on linux or also in Kubernetes clusters. This is also perfect if you want to use the official NFS CSI driver to mount Rclone remotes via NFS within your Kubernetes as volume to use the storage or data for some application. Since you can have a single replica container you also might avoid blockings of some cloud providers and also have one single cache for all NFS clients and volumes. This saves space and concurrency update problems you would normally have in case of mounting Rclone remotes on each kubernetes cluster node.
 
-## Borgmatic Director UI
+## RClone Director UI
 
-[Borgmatic Director UI (part of Infinity Tools)](https://speedbits.io/linux-backup-with-borgmatic-director-ui/)
+[RClone Director UI (part of Infinity Tools)](https://speedbits.io/cloud-connections-with-rclone-director/)
 
-A Dockerised web UI for Borgmatic from Infinity Tools. Provides a graphical interface for configuring BorgBackup jobs, with one-click database auto-discovery (MariaDB, PostgreSQL, SQLite, MongoDB), visual schedule and retention management, real-time log streaming, and support for local, SSH, and cloud repositories via rclone. A Director mode allows centralised backup management across multiple servers (Commercial Edition). Plus, backup for GitHub, GitLab, Azure DevOps and Bitbucket repos.
+A Dockerised web UI for Rclone included in Infinity Tools. Introduces a Director/Client architecture for centralised management of Rclone operations across multiple servers — no SSH required. Features include a visual remote configuration wizard with OAuth support for 40+ cloud providers, cross-server file browsing and transfers, mount management, sync job scheduling with real-time progress monitoring, and template deployment to multiple servers simultaneously. The Director acts as a central command center while Clients execute operations locally and report back over encrypted WebSocket connections.
