@@ -261,6 +261,7 @@ It's packed as docker image so you can run it as container in mostly every envir
 ## RClone Director UI
 
 [RClone Director UI (part of Infinity Tools)](https://speedbits.io/cloud-connections-with-rclone-director/)
+
 [Community edition is available here](https://github.com/SpeedbitsInfinityTools/rclone-ui-community)
 
 A Dockerised web UI for Rclone included in Infinity Tools. Introduces a Director/Client architecture for centralised management of Rclone operations across multiple servers — no SSH required. Features include a visual remote configuration wizard with OAuth support for 40+ cloud providers, cross-server file browsing and transfers, mount management, sync job scheduling with real-time progress monitoring, and template deployment to multiple servers simultaneously. The Director acts as a central command center while Clients execute operations locally and report back over encrypted WebSocket connections.
