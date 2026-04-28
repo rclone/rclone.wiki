@@ -28,6 +28,7 @@ This page documents projects which use rclone for some purpose. If you have a pr
 - [PyClone](#pyclone)
 - [syncrclone](#syncrclone)
 - [rclone-nfs-server](#rclone-nfs-server)
+- [Borgmatic Director UI](#borgmatic-director-ui)
 
 ## Kopia
 
@@ -256,3 +257,9 @@ rclone.stop()
 [rclone-nfs-server](https://gitlab.com/encircle360-oss/rclone-nfs-server), developed by [encircle360 GmbH](https://encircle360.com) gives you the possibility to expose any Rclone remote via NFS (also cached). 
 
 It's packed as docker image so you can run it as container in mostly every environment. Directly on linux or also in Kubernetes clusters. This is also perfect if you want to use the official NFS CSI driver to mount Rclone remotes via NFS within your Kubernetes as volume to use the storage or data for some application. Since you can have a single replica container you also might avoid blockings of some cloud providers and also have one single cache for all NFS clients and volumes. This saves space and concurrency update problems you would normally have in case of mounting Rclone remotes on each kubernetes cluster node.
+
+## Borgmatic Director UI
+
+[Borgmatic Director UI (part of Infinity Tools)](https://speedbits.io/linux-backup-with-borgmatic-director-ui/)
+
+A Dockerised web UI for Borgmatic from Infinity Tools. Provides a graphical interface for configuring BorgBackup jobs, with one-click database auto-discovery (MariaDB, PostgreSQL, SQLite, MongoDB), visual schedule and retention management, real-time log streaming, and support for local, SSH, and cloud repositories via rclone. A Director mode allows centralised backup management across multiple servers (Commercial Edition). Plus, backup for GitHub, GitLab, Azure DevOps and Bitbucket repos.
