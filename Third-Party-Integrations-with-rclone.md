@@ -7,6 +7,7 @@ This page documents projects which use rclone for some purpose. If you have a pr
 - [rhttpserve](#rhttpserve)
 - [RcloneBrowser](#rclonebrowser)
 - [rclone_jobber](#rclonejobber)
+- [GDrive Tiger Backup](#gdrive-tiger-backup)
 - [Unified Cloud Storage](#unified-cloud-storage)
 - [Doomsday Machine](#doomsday-machine)
 - [rclonesync V2](#rclonesync-v2)
@@ -85,6 +86,10 @@ Abort if job is already running (maybe previous run didn't finish),
 Pop-up for error conditions,
 Logging,
 Free.
+
+## GDrive Tiger Backup
+
+[GDrive Tiger Backup](https://github.com/AlexanderSmyslowski/gdrive-tiger-backup) is an open-source macOS helper for creating local Google Drive backups with rclone. It supports external disks via launchd `StartOnMount`, NAS/network destinations, scheduled backups, Google Docs/Sheets/Slides export, and a small multilingual Mac OS X Tiger-style setup/status UI. It uses `rclone copy`, so it does not delete or modify files in Google Drive.
 
 ## Unified Cloud Storage (Not update since July 2017)
 
