@@ -47,3 +47,4 @@ The syncing has grown a bit untidily over the years. Here are some things to fix
 - Prune some of the duplicative flags (for example, see [#4011](https://github.com/rclone/rclone/pull/4011#issuecomment-734246794), [#4810](https://github.com/rclone/rclone/issues/4810#issue-751615318))
 - Blank hashes should not be considered equal
 - `copy` should error if src is a file, `copyto` should error if src is a dir
+- `--max-delete` should mean the same thing for every command. It's a number of files for `sync` but a percentage (0-100) for `bisync` ([#5680](https://github.com/rclone/rclone/issues/5680)). Give the percentage its own flag (e.g. `--max-delete-percent`), which `sync` could use too.
