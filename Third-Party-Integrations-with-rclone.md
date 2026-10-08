@@ -2,6 +2,7 @@
 
 This page documents projects which use rclone for some purpose. If you have a project using rclone then please feel free to add a section on it here. This should include a URL and a paragraph of description.
 
+- [Ultra Explorer](#Ultra-Explorer)
 - [Kopia](#kopia)
 - [HashBackup](#hashbackup)
 - [rhttpserve](#rhttpserve)
@@ -30,6 +31,40 @@ This page documents projects which use rclone for some purpose. If you have a pr
 - [syncrclone](#syncrclone)
 - [rclone-nfs-server](#rclone-nfs-server)
 - [Rclone Director UI](#rclone-director-ui)
+
+## Ultra Explorer
+
+https://ultra-explorer.app
+
+A file manager for all your clouds. Ultra Explorer is a desktop app (macOS, Windows,
+Linux) and a self-hostable web app (Docker) built on rclone. It lets you browse,
+transfer, synchronize, search and analyze files across cloud and local storage,
+with no intermediary service. Connections go directly from your device to your
+providers, there is no telemetry, and credentials stay on your machine.
+
+- **40+ storages in one place**: Google Drive, OneDrive, S3, Nextcloud and many more,
+  set up through a connection wizard instead of config files. Import an existing
+  `rclone.conf` with a preview first, and export AES-256 encrypted backups.
+- **Dual-pane explorer**: drag and drop transfers between panes, tabbed browsing with
+  saved paths and filters, context menu actions, and recursive folder sizes. It
+  never overwrites silently: overwrite, skip or keep both, every time.
+- **Synchronization with a safety net**: a step-by-step wizard, update or exact
+  mirror modes, custom rules, a preview before anything runs, a deletion threshold,
+  and manual, interval, daily or weekly schedules.
+- **Disk space analyzer**: map your storage in four interactive views (Sunburst,
+  Treemap, Circle Pack, Dendrogram) and jump straight to any folder.
+- **Search everywhere at once**: scan up to 8 storages in parallel with per-storage
+  progress and presets for PDFs, videos, photos, archives or custom patterns.
+- **Transfer queue**: live throughput, a transfer inspector, and a persistent history
+  that survives restarts.
+- **Dashboard**: quotas and free space for all your drives in one view.
+- **Self-host it, put it on your phone**: one Compose file for a home server or NAS
+  (Synology, Unraid, TrueNAS), installable as a mobile web app.
+- **10 languages**: English, French, German, Spanish, Italian, Portuguese, Chinese,
+  Japanese, Korean and Russian.
+
+Available for macOS, Windows, Linux (Snap) and Docker. Downloads at
+https://ultra-explorer.app
 
 ## Kopia
 
