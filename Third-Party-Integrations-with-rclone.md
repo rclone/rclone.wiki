@@ -53,7 +53,7 @@ providers, there is no telemetry, and credentials stay on your machine.
   and manual, interval, daily or weekly schedules.
 - **Disk space analyzer**: map your storage in four interactive views (Sunburst,
   Treemap, Circle Pack, Dendrogram) and jump straight to any folder.
-- **Search everywhere at once**: scan up to 8 storages in parallel with per-storage
+- **Search everywhere at once**: scan multiple storages in parallel with per-storage
   progress and presets for PDFs, videos, photos, archives or custom patterns.
 - **Transfer queue**: live throughput, a transfer inspector, and a persistent history
   that survives restarts.
