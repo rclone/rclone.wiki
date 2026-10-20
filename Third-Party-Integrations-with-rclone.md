@@ -31,6 +31,7 @@ This page documents projects which use rclone for some purpose. If you have a pr
 - [syncrclone](#syncrclone)
 - [rclone-nfs-server](#rclone-nfs-server)
 - [Rclone Director UI](#rclone-director-ui)
+- [JRDrive](#jrdrive)
 
 ## Ultra Explorer
 
@@ -305,3 +306,11 @@ It's packed as docker image so you can run it as container in mostly every envir
 [Community edition is available here](https://github.com/SpeedbitsInfinityTools/rclone-ui-community)
 
 A Dockerised web UI for Rclone included in Infinity Tools. Introduces a Director/Client architecture for centralised management of Rclone operations across multiple servers — no SSH required. Features include a visual remote configuration wizard with OAuth support for 40+ cloud providers, cross-server file browsing and transfers, mount management, sync job scheduling with real-time progress monitoring, and template deployment to multiple servers simultaneously. The Director acts as a central command center while Clients execute operations locally and report back over encrypted WebSocket connections.
+
+## JRDrive
+
+[JRDrive](https://jrdrive.jpathak.com/) is a native rclone file manager for Android (phone, tablet and Android TV) and iPhone/iPad, developed by Jay Pathak. rclone runs inside the app as a library, so remotes behave as they do on the desktop. Add remotes with built-in forms (SFTP, SMB, S3, WebDAV, NFS, crypt, alias, union and more) or import the `rclone.conf` you already use.
+
+On top of rclone it adds browsing with thumbnails and search, video and audio streaming straight from any remote, one-way and two-way (bisync) sync jobs on a schedule or when on Wi-Fi/charging, crypt remotes, offline copies and, on Android, access to remotes from the system Files app. Free to start, with a Premium upgrade.
+
+[Google Play](https://play.google.com/store/apps/details?id=com.jrdrive.android) · [App Store](https://apps.apple.com/us/app/jrdrive-rclone-file-manager/id6757320638)
