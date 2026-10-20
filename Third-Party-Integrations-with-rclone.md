@@ -309,7 +309,7 @@ A Dockerised web UI for Rclone included in Infinity Tools. Introduces a Director
 
 ## JRDrive
 
-[JRDrive](https://jrdrive.jpathak.com/) is a native rclone file manager for Android (phone, tablet and Android TV) and iPhone/iPad, developed by Jay Pathak. rclone runs inside the app as a library, so remotes behave as they do on the desktop. Add remotes with built-in forms (SFTP, SMB, S3, WebDAV, NFS, crypt, alias, union and more) or import the `rclone.conf` you already use.
+[JRDrive](https://jrdrive.app/) is a native rclone file manager for Android (phone, tablet and Android TV) and iPhone/iPad, developed by Jay Pathak. rclone runs inside the app as a library, so remotes behave as they do on the desktop. Add remotes with built-in forms (SFTP, SMB, S3, WebDAV, NFS, crypt, alias, union and more) or import the `rclone.conf` you already use.
 
 On top of rclone it adds browsing with thumbnails and search, video and audio streaming straight from any remote, one-way and two-way (bisync) sync jobs on a schedule or when on Wi-Fi/charging, crypt remotes, offline copies and, on Android, access to remotes from the system Files app. Free to start, with a Premium upgrade.
 
