@@ -32,6 +32,7 @@ This page documents projects which use rclone for some purpose. If you have a pr
 - [rclone-nfs-server](#rclone-nfs-server)
 - [Rclone Director UI](#rclone-director-ui)
 - [JRDrive](#jrdrive)
+- [OpenCfDrive](#opencfdrive)
 
 ## Ultra Explorer
 
@@ -314,3 +315,7 @@ A Dockerised web UI for Rclone included in Infinity Tools. Introduces a Director
 On top of rclone it adds browsing with thumbnails and search, video and audio streaming straight from any remote, one-way and two-way (bisync) sync jobs on a schedule or when on Wi-Fi/charging, crypt remotes, offline copies and, on Android, access to remotes from the system Files app. Free to start, with a Premium upgrade.
 
 [Google Play](https://play.google.com/store/apps/details?id=com.jrdrive.android) · [App Store](https://apps.apple.com/us/app/jrdrive-rclone-file-manager/id6757320638)
+
+## OpenCfDrive
+
+[OpenCfDrive](https://github.com/dkgs2000/OpenCfDrive) is a Windows app that shows any rclone remote as a cloud drive in Explorer, with files on demand the way OneDrive does it. It uses the Windows Cloud Files API, so there's no drive letter, WinFsp or other driver. Files download when they're opened and can be freed up or kept on the device from the right-click menu. Edits, renames, moves and deletes sync both ways, downloaded files work offline, and conflicting edits keep both versions. It drives rclone through the remote control API (`rclone rcd`), either its own rclone or one you run, and lists folders only when they're opened. Public domain (Unlicense).
