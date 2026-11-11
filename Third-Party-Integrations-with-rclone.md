@@ -33,6 +33,7 @@ This page documents projects which use rclone for some purpose. If you have a pr
 - [Rclone Director UI](#rclone-director-ui)
 - [JRDrive](#jrdrive)
 - [OpenCfDrive](#opencfdrive)
+- [hbkit](#hbkit)
 
 ## Ultra Explorer
 
@@ -319,3 +320,7 @@ On top of rclone it adds browsing with thumbnails and search, video and audio st
 ## OpenCfDrive
 
 [OpenCfDrive](https://github.com/dkgs2000/OpenCfDrive) is a Windows app that shows any rclone remote as a cloud drive in Explorer, with files on demand the way OneDrive does it. It uses the Windows Cloud Files API, so there's no drive letter, WinFsp or other driver. Files download when they're opened and can be freed up or kept on the device from the right-click menu. Edits, renames, moves and deletes sync both ways, downloaded files work offline, and conflicting edits keep both versions. It drives rclone through the remote control API (`rclone rcd`), either its own rclone or one you run, and lists folders only when they're opened. Public domain (Unlicense).
+
+## hbkit
+
+[hbkit](https://github.com/YordiLorenzo/hbkit) reads Synology Hyper Backup (.hbk) archives without a NAS, on macOS or Linux. `hbk mount <remote:bucket> <dir>` mounts the bucket that holds an archive with rclone, with the flags hbkit needs (`--no-modtime`, a long directory cache, range reads or whole-file reads), then walks the index folders once so browsing starts quickly. On a 3 TB archive in Cloudflare R2 that cut the time to open it from 9 min 21 s to 1.8 s. It has also been used on a Backblaze B2 archive. MIT licensed.
