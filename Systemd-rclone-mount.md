@@ -19,8 +19,7 @@ Environment=RCLONE_RC_ON="false"
 
 #Default arguments for rclone mount. Can be overridden in the environment file
 Environment=RCLONE_MOUNT_ATTR_TIMEOUT="1s"
-#TODO: figure out default for the following parameter
-Environment=RCLONE_MOUNT_DAEMON_TIMEOUT="UNKNOWN_DEFAULT"
+Environment=RCLONE_MOUNT_DAEMON_TIMEOUT="0s"
 Environment=RCLONE_MOUNT_DIR_CACHE_TIME="60m"
 Environment=RCLONE_MOUNT_DIR_PERMS="0777"
 Environment=RCLONE_MOUNT_FILE_PERMS="0666"
@@ -74,8 +73,7 @@ ExecStart=/usr/bin/rclone mount \
             --bwlimit=40M \
             --cache-info-age=60m \
             --attr-timeout="${RCLONE_MOUNT_ATTR_TIMEOUT}" \
-#TODO: Include this once a proper default value is determined
-#           --daemon-timeout="${RCLONE_MOUNT_DAEMON_TIMEOUT}" \
+            --daemon-timeout="${RCLONE_MOUNT_DAEMON_TIMEOUT}" \
             --dir-cache-time="${RCLONE_MOUNT_DIR_CACHE_TIME}" \
             --dir-perms="${RCLONE_MOUNT_DIR_PERMS}" \
             --file-perms="${RCLONE_MOUNT_FILE_PERMS}" \
