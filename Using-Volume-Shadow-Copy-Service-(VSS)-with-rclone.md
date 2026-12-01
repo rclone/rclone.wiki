@@ -46,7 +46,7 @@ this command read source files from a VSS snapshot, start by creating a batch sc
 setlocal enabledelayedexpansion
 call "%~dp0setvars.cmd" || set exit_code=!errorlevel!&&goto end
 mklink /d C:\Snapshot\ %SHADOW_DEVICE_1%\ || set exit_code=!errorlevel!&&goto end
-subst T:\ C:\Snapshot\ || set exit_code=!errorlevel!&&goto remove_link
+subst T: C:\Snapshot\ || set exit_code=!errorlevel!&&goto remove_link
 rclone sync T:\Data\ remote:Data
 set exit_code=%errorlevel%
 subst T: /d
@@ -83,7 +83,11 @@ Now instead of all the steps and batch scripting needed to make this work with V
 original `vshadow` utility, we can be able to do this very easy with `shadowrun`:
 
 ```
-shadowrun.exe -env -mount -exec=C:\Tools\Rclone\rclone.exe C: -- sync %SHADOW_DRIVE_1%\Data\ remote:Data
+shadowrun.exe -env -mount -exec=C:\Tools\Rclone\rclone.exe C: -- sync %SHADOW_DRIVE_1%\Data remote:Data
 ```
 
 Not only is it clean and simple, we can also check the exit code which will be the one from rclone.
+
+(Note that, compared to the plain rclone command, there is no trailing backslash after `Data`. With
+ShadowRun's default quoting, an argument ending with a backslash is not passed correctly to the
+executed command.)
