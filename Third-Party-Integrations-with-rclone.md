@@ -34,6 +34,8 @@ This page documents projects which use rclone for some purpose. If you have a pr
 - [JRDrive](#jrdrive)
 - [OpenCfDrive](#opencfdrive)
 - [hbkit](#hbkit)
+- [Bisync Hub](#bisync-hub)
+
 
 ## Ultra Explorer
 
@@ -324,3 +326,16 @@ On top of rclone it adds browsing with thumbnails and search, video and audio st
 ## hbkit
 
 [hbkit](https://github.com/YordiLorenzo/hbkit) reads Synology Hyper Backup (.hbk) archives without a NAS, on macOS or Linux. `hbk mount <remote:bucket> <dir>` mounts the bucket that holds an archive with rclone, with the flags hbkit needs (`--no-modtime`, a long directory cache, range reads or whole-file reads), then walks the index folders once so browsing starts quickly. On a 3 TB archive in Cloudflare R2 that cut the time to open it from 9 min 21 s to 1.8 s. It has also been used on a Backblaze B2 archive. MIT licensed.
+
+## Bisync Hub
+
+[https://github.com/slemmercs/rclone-bisync](https://github.com/slemmercs/rclone-bisync)
+
+Bisync Hub is an automated orchestration daemon, multi-profile fleet manager, and modern web cockpit for bidirectional synchronization built on top of official `rclone bisync` and the Rclone Remote Control (RC) API. Distributed as a 100% self-contained static binary with zero external language runtimes or daemon dependencies, it wraps Rclone's native sync engine in enterprise-grade safety layers and an embedded Vue 3 SPA.
+
+- **Multi-Layered Safety Barriers**: Built-in path containment jails (`filepath.Rel`), canary protection probes (`RCLONE_TEST`), deletion thresholds (`TOO_MANY_DELETES`), service-layer `--resync` baseline dry-run verification gates, and atomic WAL-resilient conflict and mass-deletion review drawers.
+- **Deep Parity & Integrity Verification**: Automated background post-sync deep integrity checks (`operations/check` and `cryptcheck`) with tamper-evident cryptographic audit ledger events (`INTEGRITY_VERIFIED` / `INTEGRITY_DRIFT_DETECTED`).
+- **Interactive Rule Simulator**: Pure-Go Rclone glob-to-regex evaluator allowing operators to simulate filter and exclude patterns against live directory listings before triggering sync runs.
+- **Single-Binary Web Cockpit**: Fast, responsive Single-Page Application (Vue 3 / Vite) embedded directly in the binary, featuring dual-pane directory explorer comparison, text and image previews, contextual log audit dock with jump-to-path navigation, remote deduplication workspace, and configuration snapshot rollbacks.
+- **Multi-Profile Fleet Management & MCP Integration**: Independent cron scheduling per sync profile, POSIX advisory file locking, and a Model Context Protocol (MCP) server enabling AI agent inspection and operator confirmations.
+
