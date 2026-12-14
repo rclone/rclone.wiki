@@ -35,6 +35,7 @@ This page documents projects which use rclone for some purpose. If you have a pr
 - [OpenCfDrive](#opencfdrive)
 - [hbkit](#hbkit)
 - [Bisync Hub](#bisync-hub)
+- [Rclone Desk](#rclone-desk)
 
 
 ## Ultra Explorer
@@ -339,3 +340,10 @@ Bisync Hub is an automated orchestration daemon, multi-profile fleet manager, an
 - **Single-Binary Web Cockpit**: Fast, responsive Single-Page Application (Vue 3 / Vite) embedded directly in the binary, featuring dual-pane directory explorer comparison, text and image previews, contextual log audit dock with jump-to-path navigation, remote deduplication workspace, and configuration snapshot rollbacks.
 - **Multi-Profile Fleet Management & MCP Integration**: Independent cron scheduling per sync profile, POSIX advisory file locking, and a Model Context Protocol (MCP) server enabling AI agent inspection and operator confirmations.
 
+## Rclone Desk
+
+[Rclone Desk](https://github.com/Joey-Magnus/rclone-desk) is a Linux desktop app (Qt 6, at home on KDE Plasma) for syncing Google Drive and other rclone remotes. It drives a private `rclone rcd` through the remote control API and shares `rclone.conf` with the rclone command line.
+
+Sync folders pair a local folder with a cloud folder: two-way (`bisync`), mirror either way, or backup that never deletes, each on its own schedule, with a dry-run preview, a delete safety brake, and an archive of replaced and deleted files that can be put back. It also sets up remotes (Drive, OneDrive, Dropbox, WebDAV, SFTP, S3, B2, crypt, union, chunker, compress), browses files including Drive's trash and "Shared with me", mounts remotes, copies between remotes, and serves a folder on the local network (`rclone serve`). It runs in the system tray and updates itself from GitHub releases.
+
+Packaged as a `.deb` for Ubuntu 24.04+ and Debian 13+. It bundles rclone built from source with a small set of fixes that are proposed upstream (PRs [#10552](https://github.com/rclone/rclone/pull/10552), [#10553](https://github.com/rclone/rclone/pull/10553), [#10554](https://github.com/rclone/rclone/pull/10554)); the patch is in the repository. MIT License.
