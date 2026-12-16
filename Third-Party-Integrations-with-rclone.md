@@ -7,6 +7,7 @@ This page documents projects which use rclone for some purpose. If you have a pr
 - [HashBackup](#hashbackup)
 - [rhttpserve](#rhttpserve)
 - [RcloneBrowser](#rclonebrowser)
+- [Rclone Explorer](#rclone-explorer)
 - [rclone_jobber](#rclonejobber)
 - [GDrive Tiger Backup](#gdrive-tiger-backup)
 - [Unified Cloud Storage](#unified-cloud-storage)
@@ -115,6 +116,19 @@ https://github.com/AndyIbanez/RcloneBrowser (fork of MMozeiko founding code)
 
 There is a "Docker container including RClone Browser with GUI interface" - https://hub.docker.com/r/romancin/rclonebrowser/ - it is based in noabody fork.
 noabody fork is not there anymore ... https://github.com/noabody/RcloneBrowser (based on DinCahill fork)
+
+## Rclone Explorer
+
+[Rclone Explorer](https://github.com/Jackpison/RcloneExplorer) ([website](https://jackpison.github.io/RcloneExplorer/)) is an improved fork of [RcloneBrowser](#rclonebrowser): a desktop GUI for rclone on Windows 10/11 and 64-bit Linux, built with Qt 6. It uses your existing `rclone.conf` (encrypted configs included) and runs rclone for all the actual work. Settings and saved tasks from RcloneBrowser are picked up automatically.
+
+- **Browse** any remote with tabs, an address bar, Icons and Details views, folder sizes, search by file name, and a details pane with photo previews, checksums and how full the remote is.
+- **Add remotes** by picking the service and signing in with the browser, through a private `rclone rcd` on localhost. `rclone config` is still offered for everything else.
+- **Transfers** with progress, pause and resume, a speed limit, drag and drop from the file manager, and saved tasks with schedules.
+- **Mirror**: keep a folder identical on several remotes or the local PC, with a dry-run check before anything changes, by hand or on a schedule.
+- **Mount** remotes as drive letters (WinFsp) or folders (FUSE), mounted again at start; stream media to a player.
+- Runs in the system tray, starts at login, light and dark themes, and updates itself and rclone with checksum-verified downloads. No account or telemetry.
+
+Windows installer or portable zip, Linux AppImage, and Scoop. MIT License.
 
 ## rclone_jobber
 
